@@ -1,6 +1,3 @@
-<p align="center">
-  <img src="assets/banner.svg" alt="Денис Лопухов — Gupkagrop" width="100%" />
-</p>
 
 ## Проекты
 
