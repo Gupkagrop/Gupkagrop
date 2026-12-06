@@ -1,0 +1,12 @@
+# Environment Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# OS & IDE Files
+.DS_Store
+Thumbs.db
+Desktop.ini
+[Dd]esktop.ini
