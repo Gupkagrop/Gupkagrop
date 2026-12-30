@@ -1,17 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 180" width="1200" height="180" fill="none">
-  <rect x="0.5" y="0.5" width="1199" height="179" rx="6" fill="#0D1117" stroke="#30363D" stroke-width="1" />
-
-  <text x="1152" y="42" text-anchor="end" fill="#6E7681" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="500">
-    github.com/Gupkagrop
-  </text>
-
-  <text x="48" y="84" fill="#F0F6FC" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="34" font-weight="600" letter-spacing="0.4">
-    Денис Лопухов <tspan fill="#8B949E" font-size="26" font-weight="400">@Gupkagrop</tspan>
-  </text>
-
-  <line x1="48" y1="104" x2="1152" y2="104" stroke="#21262D" stroke-width="1" />
-
-  <text x="48" y="134" fill="#8B949E" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" letter-spacing="0.3">
-    Python  ·  FastAPI  ·  PySide6  ·  Flutter
-  </text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="224" viewBox="0 0 1080 224">
+  <title>Денис Лопухов</title>
+  <defs>
+    <linearGradient id="sky" x2="1" y2=".35">
+      <stop stop-color="#0b1325"/>
+      <stop offset=".55" stop-color="#14213c"/>
+      <stop offset="1" stop-color="#405583"/>
+    </linearGradient>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#ffe4ac"/>
+      <stop offset="1" stop-color="#ff8676"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#ff9980" stop-opacity=".46"/>
+      <stop offset="1" stop-color="#ff9980" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="frame"><rect width="1080" height="224" rx="18"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <path fill="url(#sky)" d="M0 0H1080V224H0Z"/>
+    <circle cx="874" cy="111" r="205" fill="url(#glow)"/>
+    <circle cx="874" cy="111" r="63" fill="url(#sun)"/>
+    <path stroke="#fff1d2" stroke-width="2.5" stroke-linecap="round" d="M594 44h0m79 52h0m55-62h0m36 31h0m147-42h0m58 44h0m71-39h0"/>
+    <path fill="#fff1d2" d="M653 42l2 8 8 2-8 2-2 8-2-8-8-2 8-2zm352 33 1.5 6 6 1.5-6 1.5-1.5 6-1.5-6-6-1.5 6-1.5z"/>
+    <path fill="#686996" d="M600 224l130-88 42-9 37-22 55 31 48-15 58-26 110 44v85Z"/>
+    <path fill="#394c78" d="M530 224l123-52 49-36 23 5 48-21 73 43 41-8 88-38 105-37v144Z"/>
+    <path fill="#213358" d="M477 224l163-27 56-23 45-4 39-20 62 32 73-25 46-9 54-30 65-19v125Z"/>
+    <path fill="#0b1429" d="M420 224l184-12 76-16 58 4 66-15 51 9 67-20 54-8 104-36v94Z"/>
+    <g font-family="Segoe UI, Arial, sans-serif">
+      <text x="49" y="106" fill="#fafaff" font-size="61" font-weight="700" letter-spacing="-2">Денис Лопухов</text>
+      <text x="52" y="158" fill="#c5d5ef" font-size="27">Python <tspan fill="#ffb38b">·</tspan> Машинное обучение <tspan fill="#ffb38b">·</tspan> Обработка речи</text>
+    </g>
+  </g>
 </svg>
