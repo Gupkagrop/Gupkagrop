@@ -1,11 +1,17 @@
-<img src="./assets/horizon.svg" width="100%" alt="Денис Лопухов — @Gupkagrop" />
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/night-still.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/dawn-still.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/night.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/dawn.svg">
+  <img src="./assets/dawn.svg" width="100%" alt="Денис Лопухов — @Gupkagrop">
+</picture>
 
-### Привет, я Денис 👋
+### О себе
 
-Учусь в ИРИТ-РТФ и делаю самые разные проекты. Одни начинаются с вопроса «А можно это упростить?», другие — из любопытства. Хочется заглянуть внутрь, разобраться, как всё работает, и собрать свою версию.
+Я разработчик и студент ИРИТ-РТФ. Создаю приложения для работы и учёбы, инструменты для разработчиков и игры.
 
-Больше всего люблю момент, когда первый набросок уже работает и его можно дать попробовать кому-то ещё. Тут обычно и появляются самые интересные идеи.
+Начинаю с задачи пользователя. Например, как сократить повторяющуюся последовательность действий до одной команды или помочь студенту быстро найти нужный фрагмент лекции.
 
----
+Чтобы другим было проще разобраться в коде, документирую архитектуру, описываю запуск и привожу примеры. Ключевые сценарии проверяю автоматическими тестами.
 
-Обсудить идею или просто поздороваться — [denislopuhov3@gmail.com](mailto:denislopuhov3@gmail.com)
+**Для связи** · [denislopuhov3@gmail.com](mailto:denislopuhov3@gmail.com)
