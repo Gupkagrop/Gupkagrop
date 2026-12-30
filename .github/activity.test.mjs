@@ -8,11 +8,20 @@ const days = Array.from({ length: 85 }, (_, i) => ({
   contributionCount: i === 84 ? 100 : 0
 }))
 
-test('Текущая неделя исключена, включая воскресенье', () => {
+test('Сегодняшние вклады исключены до полуночи UTC', () => {
   const empty = summarize(days, monday)
   assert.equal(empty.total, 0)
   assert.equal(empty.longest, 0)
-  assert.deepEqual(summarize(days, new Date('2026-01-11T23:59Z')), empty)
+  assert.deepEqual(summarize(days, new Date('2026-01-05T23:59:59Z')), empty)
+})
+
+test('Каждые сутки добавляется вчерашний день и исключается самый старый', () => {
+  const data = summarize([{ ...days[0], contributionCount: 7 }, ...days.slice(1)], new Date('2026-01-06T00:00Z'))
+  assert.equal(data.total, 100)
+  assert.equal(data.weeks.at(-1), 100)
+  assert.equal(data.active, 1)
+  assert.equal(data.end, +monday)
+  assert.equal(data.start, +monday - 83 * 86400000)
 })
 
 test('Серия продолжается через границу недели', () => {

@@ -17,7 +17,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-night.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/activity-dawn.svg">
-  <img src="./assets/activity-dawn.svg" width="100%" alt="Активность за 12 полных недель — вклады, активные дни и самая длинная серия">
+  <img src="./assets/activity-dawn.svg" width="100%" alt="Активность за последние 84 завершённых дня — вклады, активные дни и самая длинная серия">
 </picture>
 
 **Для связи** · [denislopuhov3@gmail.com](mailto:denislopuhov3@gmail.com)

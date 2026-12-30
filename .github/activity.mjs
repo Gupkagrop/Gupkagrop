@@ -6,7 +6,7 @@ const day = 86400000
 const iso = time => new Date(time).toISOString().slice(0, 10)
 
 export function summarize(days, now) {
-  const end = Date.parse(iso(now)) - ((now.getUTCDay() || 7) * day)
+  const end = Date.parse(iso(now)) - day
   const start = end - 83 * day
   const counts = new Map(days.map(d => [d.date, d.contributionCount]))
   const weeks = Array(12).fill(0)
