@@ -28,7 +28,7 @@
     <path fill="#0b1429" d="M420 224l184-12 76-16 58 4 66-15 51 9 67-20 54-8 104-36v94Z"/>
     <g font-family="Segoe UI, Arial, sans-serif">
       <text x="49" y="106" fill="#fafaff" font-size="61" font-weight="700" letter-spacing="-2">Денис Лопухов</text>
-      <text x="52" y="158" fill="#c5d5ef" font-size="27">Python <tspan fill="#ffb38b">·</tspan> Машинное обучение <tspan fill="#ffb38b">·</tspan> Обработка речи</text>
+      <text x="52" y="158" fill="#ffbf9e" font-size="31" letter-spacing="1">@Gupkagrop</text>
     </g>
   </g>
 </svg>
