@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="264" viewBox="0 0 1080 264">
-  <title>Активность за 12 недель · 5 окт. — 27 дек. 2026</title>
-  <desc>Всего вкладов: 1224. Активных дней: 78. Лучшая серия в днях: 55. По неделям: 5, 13, 9, 6, 7, 54, 47, 51, 485, 258, 241, 48.</desc>
+  <title>Активность за 12 недель · 7 окт. — 29 дек. 2026</title>
+  <desc>Всего вкладов: 1247. Активных дней: 78. Лучшая серия в днях: 55. По неделям: 7, 10, 8, 6, 33, 28, 82, 147, 375, 306, 188, 57.</desc>
   <defs>
     <linearGradient id="sky" x2="1" y2=".6"><stop stop-color="#f4f9ff"/><stop offset="1" stop-color="#dceefa"/></linearGradient>
     <linearGradient id="area" x2="0" y2="1"><stop stop-color="#126694" stop-opacity=".5"/><stop offset="1" stop-color="#126694" stop-opacity=".03"/></linearGradient>
@@ -8,7 +8,7 @@
   <rect width="1080" height="264" rx="16" fill="url(#sky)"/>
   <g font-family="Segoe UI, Arial, sans-serif" fill="#102b45">
     <text x="44" y="48" font-size="25" font-weight="600">Активность за 12 недель</text>
-    <text x="41" y="125" font-size="66" font-weight="700">1 224</text>
+    <text x="41" y="125" font-size="66" font-weight="700">1 247</text>
     <text x="45" y="155" font-size="21" fill="#345775">Всего вкладов</text>
     <g transform="translate(246 68)">
       <circle cx="66" cy="27" r="18" fill="#ffc386"/>
@@ -25,47 +25,47 @@
     </g>
     <path stroke="#345775" opacity=".28" d="M399 33V232"/>
     <text x="445" y="48" font-size="22" font-weight="600">По неделям</text>
-    <text x="1030" y="48" text-anchor="end" font-size="20" fill="#345775">5 окт. — 27 дек. 2026</text>
+    <text x="1030" y="48" text-anchor="end" font-size="20" fill="#345775">7 окт. — 29 дек. 2026</text>
     <g stroke="#345775" stroke-opacity=".18" stroke-dasharray="4 6">
     <path d="M445 90H1028M445 145H1028M445 200H1028"/>
   </g>
-  <path d="M445,199 L498,197 L551,198 L604,199 L657,198 L710,188 L763,189 L816,188 L869,89 L922,141 L975,145 L1028,189 V207 H445Z" fill="url(#area)"/>
-  <path d="M445,199 L498,197 L551,198 L604,199 L657,198 L710,188 L763,189 L816,188 L869,89 L922,141 L975,145 L1028,189" fill="none" stroke="#126694" stroke-width="3.5" stroke-linejoin="round"/>
-  <g text-anchor="middle" font-size="16" fill="#345775"><circle cx="445" cy="199" r="4" fill="#f4f9ff" stroke="#126694" stroke-width="3"/>
+  <path d="M445,198 L498,197 L551,198 L604,198 L657,190 L710,192 L763,176 L816,156 L869,89 L922,109 L975,144 L1028,183 V207 H445Z" fill="url(#area)"/>
+  <path d="M445,198 L498,197 L551,198 L604,198 L657,190 L710,192 L763,176 L816,156 L869,89 L922,109 L975,144 L1028,183" fill="none" stroke="#126694" stroke-width="3.5" stroke-linejoin="round"/>
+  <g text-anchor="middle" font-size="16" fill="#345775"><circle cx="445" cy="198" r="4" fill="#f4f9ff" stroke="#126694" stroke-width="3"/>
       
       
     <circle cx="498" cy="197" r="4" fill="#f4f9ff" stroke="#126694" stroke-width="3"/>
-      <text x="498" y="232">18.10</text>
+      <text x="498" y="232">20.10</text>
       
     <circle cx="551" cy="198" r="4" fill="#f4f9ff" stroke="#126694" stroke-width="3"/>
       
       
-    <circle cx="604" cy="199" r="4" fill="#f4f9ff" stroke="#126694" stroke-width="3"/>
-      <text x="604" y="232">01.11</text>
+    <circle cx="604" cy="198" r="4" fill="#f4f9ff" stroke="#126694" stroke-width="3"/>
+      <text x="604" y="232">03.11</text>
       
-    <circle cx="657" cy="198" r="4" fill="#f4f9ff" stroke="#126694" stroke-width="3"/>
-      
-      
-    <circle cx="710" cy="188" r="4" fill="#f4f9ff" stroke="#126694" stroke-width="3"/>
-      <text x="710" y="232">15.11</text>
-      
-    <circle cx="763" cy="189" r="4" fill="#f4f9ff" stroke="#126694" stroke-width="3"/>
+    <circle cx="657" cy="190" r="4" fill="#f4f9ff" stroke="#126694" stroke-width="3"/>
       
       
-    <circle cx="816" cy="188" r="4" fill="#f4f9ff" stroke="#126694" stroke-width="3"/>
-      <text x="816" y="232">29.11</text>
+    <circle cx="710" cy="192" r="4" fill="#f4f9ff" stroke="#126694" stroke-width="3"/>
+      <text x="710" y="232">17.11</text>
+      
+    <circle cx="763" cy="176" r="4" fill="#f4f9ff" stroke="#126694" stroke-width="3"/>
+      
+      
+    <circle cx="816" cy="156" r="4" fill="#f4f9ff" stroke="#126694" stroke-width="3"/>
+      <text x="816" y="232">01.12</text>
       
     <circle cx="869" cy="89" r="6" fill="#f4f9ff" stroke="#126694" stroke-width="3"/>
       
-      <text x="869" y="73" font-weight="700" fill="#126694">485</text>
-    <circle cx="922" cy="141" r="4" fill="#f4f9ff" stroke="#126694" stroke-width="3"/>
-      <text x="922" y="232">13.12</text>
+      <text x="869" y="73" font-weight="700" fill="#126694">375</text>
+    <circle cx="922" cy="109" r="4" fill="#f4f9ff" stroke="#126694" stroke-width="3"/>
+      <text x="922" y="232">15.12</text>
       
-    <circle cx="975" cy="145" r="4" fill="#f4f9ff" stroke="#126694" stroke-width="3"/>
+    <circle cx="975" cy="144" r="4" fill="#f4f9ff" stroke="#126694" stroke-width="3"/>
       
       
-    <circle cx="1028" cy="189" r="4" fill="#f4f9ff" stroke="#126694" stroke-width="3"/>
-      <text x="1028" y="232">27.12</text>
+    <circle cx="1028" cy="183" r="4" fill="#f4f9ff" stroke="#126694" stroke-width="3"/>
+      <text x="1028" y="232">29.12</text>
       </g>
   </g>
 </svg>
