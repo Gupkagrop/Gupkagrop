@@ -98,7 +98,7 @@ function water(p, y, x) {
   </g>`
 }
 
-function banner(p) {
+function banner(p, mobile) {
   const snow = { winter: 1, spring: .65, summer: .14, autumn: .42 }[p.season]
   return `<path fill="${p.ridge}" d="M420 166L586 109 627 124 699 79 741 117 757 113 821 155 862 143 922 108 944 110 996 63 1080 120V179H420Z"/>
     <path fill="${p.ice}" opacity="${snow}" d="M641 115L699 79 741 117 709 99 712 109 693 94 676 110 679 101ZM944 110L996 63 1050 100 1011 83 1015 94 992 76 976 100 978 87Z"/>
@@ -111,8 +111,10 @@ function banner(p) {
     </g>
     ${grove(p)}${weather(p)}
     <rect width="1080" height="240" fill="url(#veil)"/>
-    <text x="49" y="115" fill="${p.ink}" font-size="61" font-weight="700" letter-spacing="-2">Денис Лопухов</text>
-    <text x="52" y="167" fill="${p.line}" font-size="31" letter-spacing="1">@Gupkagrop</text>`
+    ${mobile ? `<text x="400" y="79" fill="${p.ink}" font-size="55" font-weight="700">Денис<tspan x="400" dy="56">Лопухов</tspan></text>
+    <text x="402" y="189" fill="${p.line}" font-size="34">@Gupkagrop</text>` :
+    `<text x="49" y="115" fill="${p.ink}" font-size="61" font-weight="700" letter-spacing="-2">Денис Лопухов</text>
+    <text x="52" y="167" fill="${p.line}" font-size="31" letter-spacing="1">@Gupkagrop</text>`}`
 }
 
 function footer(p) {
@@ -135,24 +137,26 @@ function footer(p) {
     <text x="410" y="65" font-size="24" font-weight="600" fill="${p.ink}">denislopuhov3@gmail.com</text>`
 }
 
-export function landscape(p, isFooter, still) {
+export function landscape(p, isFooter, still, mobile = false) {
   const height = isFooter ? 160 : 240
+  const width = mobile ? (isFooter ? 600 : 720) : 1080
+  const x = mobile ? (isFooter ? 240 : 360) : 0
   const base = p.dark ? '#09142a' : '#f4f9ff'
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="${height}" viewBox="0 0 1080 ${height}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="${x} 0 ${width} ${height}">
   <title>${isFooter ? 'Написать на denislopuhov3@gmail.com' : 'Денис Лопухов — @Gupkagrop'}</title>
   ${still ? '' : motion}
   <defs>
     <linearGradient id="sky" x2="0" y2="1"><stop stop-color="${p.sky}"/><stop offset=".7" stop-color="${p.horizon}"/></linearGradient>
     <linearGradient id="aurora" x2="0" y2="1"><stop stop-color="#4879ff" stop-opacity="0"/><stop offset="1" stop-color="#61ffd6" stop-opacity=".46"/></linearGradient>
-    <linearGradient id="veil"><stop offset=".43" stop-color="${base}"/><stop offset=".65" stop-color="${base}" stop-opacity="0"/></linearGradient>
+    <linearGradient id="veil"><stop offset="${mobile && !isFooter ? '.56' : '.43'}" stop-color="${base}"/><stop offset=".65" stop-color="${base}" stop-opacity="0"/></linearGradient>
     <radialGradient id="halo"><stop stop-color="${p.dark ? '#bbf6ff' : '#ffae65'}" stop-opacity=".78"/><stop offset="1" stop-color="${p.horizon}" stop-opacity="0"/></radialGradient>
-    <clipPath id="frame"><rect width="1080" height="${height}" rx="16"/></clipPath>
+    <clipPath id="frame"><rect${mobile ? ` x="${x}"` : ''} width="${width}" height="${height}" rx="16"/></clipPath>
     <path id="fir" d="M0-40L-6-22H-3L-9-9H-5L-11 0H11L5-9H9L3-22H6Z"/>
   </defs>
   <g clip-path="url(#frame)" font-family="Segoe UI, Arial, sans-serif">
     <rect width="1080" height="${height}" fill="url(#sky)"/>
     ${heavens(p, isFooter)}
-    ${isFooter ? footer(p) : banner(p)}
+    ${isFooter ? footer(p) : banner(p, mobile)}
   </g>
 </svg>\n`.replace(/^ +\n/gm, '')
 }

@@ -37,16 +37,17 @@ function mountains(points, path, p) {
     <path d="M445 207L524 201 570 206 629 202 692 207 788 199 850 204 917 197 997 204 1028 200V209H445Z" fill="${p.shore}" opacity=".36"/>`
 }
 
-function chart({ weeks, start }, ink, p, surface) {
+function chart({ weeks, start }, ink, p, surface, mobile) {
   const { line } = p
   const max = Math.max(1, ...weeks)
   const points = weeks.map((n, i) => [445 + i * 53, Math.round(194 - n / max * 101)])
   const path = 'M' + points.join(' L')
   const peak = weeks.indexOf(max)
   const labels = points.map(([x, y], i) => {
+    const showDate = (i + 1) % (mobile ? 3 : 2) === 0
     const date = iso(start + (i * 7 + 6) * day).slice(5).split('-').reverse().join('.')
     return `<circle cx="${x}" cy="${y}" r="${i === peak ? 6 : 4}" fill="${surface}" stroke="${line}" stroke-width="3"/>
-      ${i % 2 ? `<text x="${x}" y="232">${date}</text>` : ''}
+      ${showDate ? `<text x="${x}" y="${mobile ? 244 : 232}">${date}</text>` : ''}
       ${i === peak ? `<text x="${x}" y="${y - 16}" font-weight="700" fill="${line}">${max}</text>` : ''}`
   })
   return `<g stroke="${ink}" stroke-opacity=".18" stroke-dasharray="4 6">
@@ -54,10 +55,10 @@ function chart({ weeks, start }, ink, p, surface) {
   </g>
   ${mountains(points, path, p)}
   <path d="${path}" fill="none" stroke="${line}" stroke-width="3.5" stroke-linejoin="round"/>
-  <g text-anchor="middle" font-size="16" fill="${ink}">${labels.join('\n    ')}</g>`
+  <g text-anchor="middle" font-size="${mobile ? 24 : 16}" fill="${ink}">${labels.join('\n    ')}</g>`
 }
 
-export function render(data, p) {
+export function render(data, p, mobile = false) {
   const { dark: night, ink: text, line } = p
   const [surface, sky, ink] = night
     ? ['#09142a', '#172f53', '#b5cee8']
@@ -65,16 +66,26 @@ export function render(data, p) {
   const { start, end, total, active, longest } = data
   const date = t => new Date(t).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', timeZone: 'UTC' })
   const period = date(start) + ' — ' + date(end) + ' ' + iso(end).slice(0, 4)
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="264" viewBox="0 0 1080 264">
+  const [width, height] = mobile ? [680, 422] : [1080, 264]
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
   <title>Активность за 12 недель · ${period}</title>
   <desc>Всего вкладов: ${total}. Активных дней: ${active}. Лучшая серия в днях: ${longest}. По неделям: ${data.weeks.join(', ')}.</desc>
   <defs>
     <linearGradient id="sky" x2="1" y2=".6"><stop stop-color="${surface}"/><stop offset="1" stop-color="${sky}"/></linearGradient>
     <linearGradient id="area" x2="0" y2="1"><stop stop-color="${p.ice}"/><stop offset=".32" stop-color="${p.ridge}"/><stop offset="1" stop-color="${p.hill}"/></linearGradient>
   </defs>
-  <rect width="1080" height="264" rx="16" fill="url(#sky)"/>
+  <rect width="${width}" height="${height}" rx="16" fill="url(#sky)"/>
   <g font-family="Segoe UI, Arial, sans-serif" fill="${text}">
-    <text x="44" y="48" font-size="25" font-weight="600">Активность за 12 недель</text>
+    ${mobile ? `<text x="32" y="47" font-size="29" font-weight="600">Активность</text>
+    <text x="648" y="46" text-anchor="end" font-size="24" fill="${ink}">${period}</text>
+    <g text-anchor="middle" font-size="42" font-weight="700">
+      <text x="110" y="111">${total.toLocaleString('ru-RU')}</text><text x="340" y="111">${active} / 84</text><text x="570" y="111">${longest}</text>
+    </g>
+    <g text-anchor="middle" font-size="24" fill="${ink}">
+      <text x="110" y="146">Вкладов</text><text x="340" y="146">Активных дней</text><text x="570" y="146">Рекорд, дней</text>
+    </g>
+    <g transform="translate(-397 148)">${chart(data, ink, p, surface, true)}</g>` :
+    `<text x="44" y="48" font-size="25" font-weight="600">Активность за 12 недель</text>
     <text x="41" y="125" font-size="66" font-weight="700">${total.toLocaleString('ru-RU')}</text>
     <text x="45" y="155" font-size="21" fill="${ink}">Всего вкладов</text>
     <g transform="translate(246 68)">
@@ -93,7 +104,7 @@ export function render(data, p) {
     <path stroke="${ink}" opacity=".28" d="M399 33V232"/>
     <text x="445" y="48" font-size="22" font-weight="600">По неделям</text>
     <text x="1030" y="48" text-anchor="end" font-size="20" fill="${ink}">${period}</text>
-    ${chart(data, ink, p, surface)}
+    ${chart(data, ink, p, surface, false)}`}
   </g>
 </svg>\n`.replace(/^ +\n/gm, '')
 }
@@ -108,10 +119,13 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const data = summarize(weeks.flatMap(w => w.contributionDays), now)
   for (const theme of ['night', 'dawn']) {
     const p = palette(seasonAt(now), theme === 'night')
-    writeFileSync(`assets/activity-${theme}.svg`, render(data, p))
-    for (const suffix of ['', '-still']) {
-      writeFileSync(`assets/${theme}${suffix}.svg`, landscape(p, false, Boolean(suffix)))
-      writeFileSync(`assets/lake-${theme}${suffix}.svg`, landscape(p, true, Boolean(suffix)))
+    for (const prefix of ['', 'mobile-']) {
+      const mobile = Boolean(prefix)
+      writeFileSync(`assets/${prefix}activity-${theme}.svg`, render(data, p, mobile))
+      for (const suffix of ['', '-still']) {
+        writeFileSync(`assets/${prefix}${theme}${suffix}.svg`, landscape(p, false, Boolean(suffix), mobile))
+        writeFileSync(`assets/${prefix}lake-${theme}${suffix}.svg`, landscape(p, true, Boolean(suffix), mobile))
+      }
     }
   }
 }

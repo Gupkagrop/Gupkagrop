@@ -65,9 +65,12 @@ test('Высоты 12 точек пропорциональны вкладам, 
   const empty = summarize(days, monday)
   const p = palette('winter', true)
   for (const weeks of [empty.weeks, Array.from({ length: 12 }, (_, i) => i * 2)]) {
-    const svg = render({ ...empty, weeks }, p)
-    const values = [...svg.matchAll(/<circle cx="(\d+)" cy="(\d+)"/g)]
-      .filter(m => Number(m[1]) >= 445).map(m => Number(m[2]))
-    assert.deepEqual(values, weeks.map(n => Math.round(194 - n / Math.max(1, ...weeks) * 101)))
+    for (const mobile of [true, false]) {
+      const svg = render({ ...empty, weeks }, p, mobile)
+      const values = [...svg.matchAll(/<circle cx="(\d+)" cy="(\d+)"/g)]
+        .filter(m => Number(m[1]) >= 445).map(m => Number(m[2]))
+      assert.deepEqual(values, weeks.map(n => Math.round(194 - n / Math.max(1, ...weeks) * 101)))
+      assert.equal(svg.match(/>\d\d\.\d\d<\/text>/g).length, mobile ? 4 : 6)
+    }
   }
 })

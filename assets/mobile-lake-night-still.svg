@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="160" viewBox="240 0 600 160">
+  <title>Написать на denislopuhov3@gmail.com</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#081631"/><stop offset=".7" stop-color="#506da2"/></linearGradient>
+    <linearGradient id="aurora" x2="0" y2="1"><stop stop-color="#4879ff" stop-opacity="0"/><stop offset="1" stop-color="#61ffd6" stop-opacity=".46"/></linearGradient>
+    <linearGradient id="veil"><stop offset=".43" stop-color="#09142a"/><stop offset=".65" stop-color="#09142a" stop-opacity="0"/></linearGradient>
+    <radialGradient id="halo"><stop stop-color="#bbf6ff" stop-opacity=".78"/><stop offset="1" stop-color="#506da2" stop-opacity="0"/></radialGradient>
+    <clipPath id="frame"><rect x="240" width="600" height="160" rx="16"/></clipPath>
+    <path id="fir" d="M0-40L-6-22H-3L-9-9H-5L-11 0H11L5-9H9L3-22H6Z"/>
+  </defs>
+  <g clip-path="url(#frame)" font-family="Segoe UI, Arial, sans-serif">
+    <rect width="1080" height="160" fill="url(#sky)"/>
+    <g class="float">
+    <path fill="url(#aurora)" d="M-30-10H1120V48C962 4 852 94 750 63S538 29 430 84 81 20-30 70Z"/>
+    <path class="glint" fill="url(#aurora)" d="M-30-20H1120V16Q960 82 824 41T535 66L-30 35Z"/>
+  </g><g stroke="#f4fbff" stroke-linecap="round">
+    <path d="M0 6h.1M137 49h.1M274 92h.1M411 33h.1M548 76h.1M685 17h.1M822 60h.1M959 103h.1M16 44h.1M153 87h.1M290 28h.1M427 71h.1M564 12h.1M701 55h.1M838 98h.1M975 39h.1M32 82h.1M169 23h.1M306 66h.1M443 7h.1M580 50h.1M717 93h.1M854 34h.1M991 77h.1M48 18h.1M185 61h.1M322 104h.1M459 45h.1M596 88h.1M733 29h.1M870 72h.1M1007 13h.1M64 56h.1M201 99h.1M338 40h.1M475 83h.1M612 24h.1M749 67h.1M886 8h.1M1023 51h.1M80 94h.1M217 35h.1M354 78h.1M491 19h.1M628 62h.1M765 105h.1M902 46h.1M1039 89h.1M96 30h.1M233 73h.1" stroke-width="1.8"/>
+    <path class="glint" stroke-width="3" d="M613 76h.1M727 31h.1M952 68h.1M1042 16h.1M791 89h.1"/>
+    <path fill="white" d="M666 36l1 6 6 1-6 1-1 6-1-6-6-1 6-1Z"/>
+  </g><g transform="translate(785 48) scale(.5)">
+    <circle r="149" fill="url(#halo)"/><circle r="36" fill="#effaff"/>
+  </g>
+    <path fill="#294978" d="M0 30L85 54 151 23 263 70 333 53 478 91 615 85 711 62 752 75 848 38 890 58 960 21 1080 57V101H0Z"/>
+    <path fill="#b7dafa" opacity=".8" d="M111 42L151 23 202 45 159 32 155 38 146 30ZM918 43L960 21 1010 36 970 30 963 36 954 29Z"/>
+    <path fill="#15355b" d="M0 40L142 73 233 62 395 92 669 99 790 80 905 68 1080 41V103H0Z"/>
+    <g transform="translate(0 100)">
+    <rect width="1080" height="90" fill="#21456b"/>
+    <path d="M0 0H1080L815 5 584 2 278 6Z" fill="#506da2" opacity=".72"/>
+    <g transform="translate(785 0)" stroke="#c2eeff" stroke-linecap="round" stroke-width="2">
+      <path class="wave" d="M-37 6h64m-43 8h55m-73 7h28m11 10h17m-53 11h49m-127-28h41m137-5h26"/>
+      <path class="wave delay" d="M-2 10h55m-108 6h38m27 6h26m-67 6h31m-7 9h43m-108-8h14m-8 21h59"/>
+    </g>
+  </g>
+    <path fill="#294978" opacity=".48" d="M0 100H444L263 110 151 139 85 119 0 135ZM645 100H1080V147L958 141 852 119 802 105Z"/>
+    <g fill="#0b1c36">
+      <path d="M0 66L297 114 0 170ZM1080 64L865 110 1080 155Z"/>
+      <use href="#fir" transform="translate(0 69) scale(0.325)"/>
+      <use href="#fir" transform="translate(9 70) scale(0.65)"/>
+      <use href="#fir" transform="translate(18 72) scale(0.35)"/>
+      <use href="#fir" transform="translate(27 73) scale(0.675)"/>
+      <use href="#fir" transform="translate(36 75) scale(0.375)"/>
+      <use href="#fir" transform="translate(45 76) scale(0.7)"/>
+      <use href="#fir" transform="translate(54 78) scale(0.4)"/>
+      <use href="#fir" transform="translate(63 79) scale(0.725)"/>
+      <use href="#fir" transform="translate(72 81) scale(0.425)"/>
+      <use href="#fir" transform="translate(81 82) scale(0.75)"/>
+      <use href="#fir" transform="translate(90 83) scale(0.45)"/>
+      <use href="#fir" transform="translate(99 85) scale(0.775)"/>
+      <use href="#fir" transform="translate(108 86) scale(0.475)"/>
+      <use href="#fir" transform="translate(117 88) scale(0.8)"/>
+      <use href="#fir" transform="translate(126 89) scale(0.5)"/>
+      <use href="#fir" transform="translate(135 91) scale(0.825)"/>
+      <use href="#fir" transform="translate(144 92) scale(0.525)"/>
+      <use href="#fir" transform="translate(153 93) scale(0.85)"/>
+      <use href="#fir" transform="translate(162 95) scale(0.55)"/>
+      <use href="#fir" transform="translate(171 96) scale(0.875)"/>
+      <use href="#fir" transform="translate(180 98) scale(0.575)"/>
+      <use href="#fir" transform="translate(189 99) scale(0.9)"/>
+      <use href="#fir" transform="translate(198 101) scale(0.6)"/>
+      <use href="#fir" transform="translate(207 102) scale(0.925)"/>
+      <use href="#fir" transform="translate(926 100) scale(0.325)"/>
+      <use href="#fir" transform="translate(935 98) scale(0.65)"/>
+      <use href="#fir" transform="translate(944 97) scale(0.35)"/>
+      <use href="#fir" transform="translate(953 95) scale(0.675)"/>
+      <use href="#fir" transform="translate(962 93) scale(0.375)"/>
+      <use href="#fir" transform="translate(971 91) scale(0.7)"/>
+      <use href="#fir" transform="translate(980 89) scale(0.4)"/>
+      <use href="#fir" transform="translate(989 87) scale(0.725)"/>
+      <use href="#fir" transform="translate(998 85) scale(0.425)"/>
+      <use href="#fir" transform="translate(1007 83) scale(0.75)"/>
+      <use href="#fir" transform="translate(1016 81) scale(0.45)"/>
+      <use href="#fir" transform="translate(1025 80) scale(0.775)"/>
+      <use href="#fir" transform="translate(1034 78) scale(0.475)"/>
+      <use href="#fir" transform="translate(1043 76) scale(0.8)"/>
+      <use href="#fir" transform="translate(1052 74) scale(0.5)"/>
+      <use href="#fir" transform="translate(1061 72) scale(0.825)"/>
+      <use href="#fir" transform="translate(1070 70) scale(0.525)"/>
+      <use href="#fir" transform="translate(1079 68) scale(0.85)"/>
+    </g>
+    <path class="wave" stroke="#b7dafa" stroke-width="2" d="M301 125h78m-33 10h67m111-16h66m-199 28h89m141-8h43m-205-10h41"/>
+    <path class="glint" fill="#b7dafa" d="M567 129l1 6 6 1-6 1-1 6-1-6-6-1 6-1ZM265 120l1 4 4 1-4 1-1 4-1-4-4-1 4-1Z"/>
+    <rect x="321" y="29" width="438" height="56" rx="28" fill="#0c203c" opacity=".96"/>
+    <g transform="translate(364 48)" fill="none" stroke="#80e4ef" stroke-width="2.4">
+      <rect width="27" height="19" rx="3"/><path d="M1 2L13.5 12 26 2"/>
+    </g>
+    <text x="410" y="65" font-size="24" font-weight="600" fill="#f3f8ff">denislopuhov3@gmail.com</text>
+  </g>
+</svg>

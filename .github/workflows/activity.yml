@@ -20,7 +20,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
       - name: Сохранить график и сезонное оформление
         run: |
-          git add assets/activity-{night,dawn}.svg assets/{,lake-}{night,dawn}{,-still}.svg
+          git add assets/*.svg
           git diff --cached --check
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'

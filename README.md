@@ -1,4 +1,8 @@
 <picture>
+  <source media="(max-width: 767px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/mobile-night-still.svg">
+  <source media="(max-width: 767px) and (prefers-reduced-motion: reduce)" srcset="./assets/mobile-dawn-still.svg">
+  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="./assets/mobile-night.svg">
+  <source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="./assets/mobile-dawn.svg">
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/night-still.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="./assets/dawn-still.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/night.svg">
@@ -15,6 +19,8 @@
 Чтобы другим было проще разобраться в коде, документирую архитектуру, описываю запуск и привожу примеры. Ключевые сценарии проверяю автоматическими тестами.
 
 <picture>
+  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="./assets/mobile-activity-night.svg">
+  <source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="./assets/mobile-activity-dawn.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-night.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/activity-dawn.svg">
   <img src="./assets/activity-dawn.svg" width="100%" alt="Активность за последние 84 завершённых дня — вклады, активные дни и самая длинная серия">
@@ -22,6 +28,10 @@
 
 <a href="mailto:denislopuhov3@gmail.com">
   <picture>
+    <source media="(max-width: 767px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/mobile-lake-night-still.svg">
+    <source media="(max-width: 767px) and (prefers-reduced-motion: reduce)" srcset="./assets/mobile-lake-dawn-still.svg">
+    <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="./assets/mobile-lake-night.svg">
+    <source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="./assets/mobile-lake-dawn.svg">
     <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/lake-night-still.svg">
     <source media="(prefers-reduced-motion: reduce)" srcset="./assets/lake-dawn-still.svg">
     <source media="(prefers-color-scheme: dark)" srcset="./assets/lake-night.svg">
