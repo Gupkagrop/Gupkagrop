@@ -1,63 +1,94 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="240" viewBox="0 0 1080 240">
   <title>Денис Лопухов — @Gupkagrop</title>
   <style>
-    @media (prefers-reduced-motion: no-preference) {
-      .drift { animation: drift 22s ease-in-out infinite alternate }
-      .light { animation: shimmer 5s ease-in-out infinite alternate }
-      .slow { animation-delay: -3s; animation-duration: 7s }
-    }
-    @keyframes drift { from { transform: translateX(-24px) } to { transform: translateX(26px) } }
-    @keyframes shimmer { from { opacity: .32 } to { opacity: 1 } }
-  </style>
+  @media (prefers-reduced-motion: no-preference) {
+    .float {animation: drift 16s ease-in-out infinite alternate}
+    .fall {animation: snow 22s linear infinite}
+    .glint {animation: shine 4s ease-in-out infinite alternate}
+    .wave {animation: wave 7s ease-in-out infinite alternate}
+    .delay {animation-delay:-3s}
+  }
+  @keyframes drift {from{transform:translateX(-22px)}to{transform:translateX(22px)}}
+  @keyframes snow {to{transform:translate(-12px,240px)}}
+  @keyframes shine {from{opacity:.35}to{opacity:1}}
+  @keyframes wave {from{transform:translateX(-6px);opacity:.45}to{transform:translateX(6px);opacity:.95}}
+</style>
   <defs>
-    <linearGradient id="sky" x2="0" y2="1">
-      <stop stop-color="#09152f"/>
-      <stop offset=".69" stop-color="#586ca4"/>
-      <stop offset="1" stop-color="#1a385e"/>
-    </linearGradient>
-    <linearGradient id="veil">
-      <stop offset=".42" stop-color="#09142a"/>
-      <stop offset=".66" stop-color="#09142a" stop-opacity="0"/>
-    </linearGradient>
-    <radialGradient id="halo">
-      <stop stop-color="#b0eaff" stop-opacity=".85"/>
-      <stop offset="1" stop-color="#9daafa" stop-opacity="0"/>
-    </radialGradient>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#081631"/><stop offset=".7" stop-color="#506da2"/></linearGradient>
+    <linearGradient id="aurora" x2="0" y2="1"><stop stop-color="#4879ff" stop-opacity="0"/><stop offset="1" stop-color="#61ffd6" stop-opacity=".46"/></linearGradient>
+    <linearGradient id="veil"><stop offset=".43" stop-color="#09142a"/><stop offset=".65" stop-color="#09142a" stop-opacity="0"/></linearGradient>
+    <radialGradient id="halo"><stop stop-color="#bbf6ff" stop-opacity=".78"/><stop offset="1" stop-color="#506da2" stop-opacity="0"/></radialGradient>
     <clipPath id="frame"><rect width="1080" height="240" rx="16"/></clipPath>
+    <path id="fir" d="M0-40L-6-22H-3L-9-9H-5L-11 0H11L5-9H9L3-22H6Z"/>
   </defs>
-  <g clip-path="url(#frame)">
-    <path fill="url(#sky)" d="M0 0H1080V240H0Z"/>
-    <circle cx="850" cy="93" r="152" fill="url(#halo)"/>
-    <g stroke="#ecf8ff" stroke-linecap="round">
-      <path stroke-width="1.7" d="M495 11h.1M632 84h.1M769 40h.1M906 113h.1M1043 69h.1M600 25h.1M737 98h.1M874 54h.1M1011 127h.1M568 83h.1M705 39h.1M842 112h.1M979 68h.1M536 24h.1M673 97h.1M810 53h.1M947 126h.1M504 82h.1M641 38h.1M778 111h.1M915 67h.1M1052 23h.1M609 96h.1M746 52h.1M883 125h.1M1020 81h.1M577 37h.1M714 110h.1M851 66h.1M988 22h.1M545 95h.1M682 51h.1M819 124h.1M956 80h.1M513 36h.1M650 109h.1M787 65h.1M924 21h.1M1061 94h.1M618 50h.1M755 123h.1M892 79h.1"/>
-      <path class="light" stroke-width="3" d="M613 76h.1M727 31h.1M952 68h.1M1042 16h.1M791 89h.1"/>
+  <g clip-path="url(#frame)" font-family="Segoe UI, Arial, sans-serif">
+    <rect width="1080" height="240" fill="url(#sky)"/>
+    <g class="float">
+    <path fill="url(#aurora)" d="M-30-10H1120V48C962 4 852 94 750 63S538 29 430 84 81 20-30 70Z"/>
+    <path class="glint" fill="url(#aurora)" d="M-30-20H1120V16Q960 82 824 41T535 66L-30 35Z"/>
+  </g><g stroke="#f4fbff" stroke-linecap="round">
+    <path d="M0 6h.1M137 49h.1M274 92h.1M411 33h.1M548 76h.1M685 17h.1M822 60h.1M959 103h.1M16 44h.1M153 87h.1M290 28h.1M427 71h.1M564 12h.1M701 55h.1M838 98h.1M975 39h.1M32 82h.1M169 23h.1M306 66h.1M443 7h.1M580 50h.1M717 93h.1M854 34h.1M991 77h.1M48 18h.1M185 61h.1M322 104h.1M459 45h.1M596 88h.1M733 29h.1M870 72h.1M1007 13h.1M64 56h.1M201 99h.1M338 40h.1M475 83h.1M612 24h.1M749 67h.1M886 8h.1M1023 51h.1M80 94h.1M217 35h.1M354 78h.1M491 19h.1M628 62h.1M765 105h.1M902 46h.1M1039 89h.1M96 30h.1M233 73h.1" stroke-width="1.8"/>
+    <path class="glint" stroke-width="3" d="M613 76h.1M727 31h.1M952 68h.1M1042 16h.1M791 89h.1"/>
+    <path fill="white" d="M666 36l1 6 6 1-6 1-1 6-1-6-6-1 6-1Z"/>
+  </g><g transform="translate(850 91)">
+    <circle r="149" fill="url(#halo)"/><circle r="36" fill="#effaff"/>
+  </g>
+    <path fill="#294978" d="M420 166L586 109 627 124 699 79 741 117 757 113 821 155 862 143 922 108 944 110 996 63 1080 120V179H420Z"/>
+    <path fill="#b7dafa" opacity="1" d="M641 115L699 79 741 117 709 99 712 109 693 94 676 110 679 101ZM944 110L996 63 1050 100 1011 83 1015 94 992 76 976 100 978 87Z"/>
+    <path fill="#15355b" d="M400 167L562 118 618 147 667 132 722 155 743 151 815 174 924 138 964 143 1080 87V179H400Z"/>
+    <g transform="translate(0 176)">
+    <rect width="1080" height="90" fill="#21456b"/>
+    <path d="M0 0H1080L815 5 584 2 278 6Z" fill="#506da2" opacity=".72"/>
+    <g transform="translate(850 0)" stroke="#c2eeff" stroke-linecap="round" stroke-width="2">
+      <path class="wave" d="M-37 6h64m-43 8h55m-73 7h28m11 10h17m-53 11h49m-127-28h41m137-5h26"/>
+      <path class="wave delay" d="M-2 10h55m-108 6h38m27 6h26m-67 6h31m-7 9h43m-108-8h14m-8 21h59"/>
     </g>
-    <path class="light slow" fill="#e1fbff" d="M675 37l2 7 7 2-7 2-2 7-2-7-7-2 7-2zM995 26l1 5 5 1-5 1-1 5-1-5-5-1 5-1z"/>
-    <circle cx="850" cy="81" r="37" fill="#edfaff"/>
-    <path fill="#d9eafb" d="M864 47a37 37 0 0 1-38 62q59 4 38-62"/>
-    <g class="drift" fill="#c7e4ff" opacity=".19">
-      <path d="M525 98q87-9 107-5 34 1 99 5ZM896 74q68-6 79-4l80 4ZM712 113q40-4 63-4l86 4Z"/>
-      <path d="M570 104h106v1H570zM920 79h85v1h-85zM786 119h110v1H786z"/>
-    </g>
-    <path fill="#506299" d="M450 174L690 116 729 127 782 99 832 136 874 119 888 123 960 90 1080 115V181H450Z"/>
-    <path fill="#2a4472" d="M420 166L586 109 627 124 699 79 741 117 757 113 821 155 862 143 922 108 944 110 996 63 1080 120V179H420Z"/>
-    <path fill="#91b1d5" d="M641 115L699 79 741 117 709 99 712 109 693 94 676 110 679 101ZM944 110L996 63 1050 100 1011 83 1015 94 992 76 976 100 978 87Z"/>
-    <path fill="#18345a" d="M400 167L562 118 618 147 667 132 722 155 743 151 815 174 924 138 964 143 1080 87V179H400Z"/>
-    <path fill="#284c72" d="M400 176H1080V240H400Z"/>
-    <path fill="#749fc3" opacity=".72" d="M525 176H1010L851 181 766 179Z"/>
-    <g stroke="#b9e8ff" stroke-linecap="round" stroke-width="2">
-      <path class="light" d="M814 182h64m-43 8h55m-73 7h28m11 10h17m-53 11h49m-127-28h41m137-5h26"/>
-      <path class="light slow" d="M848 186h55m-108 6h38m27 6h26m-67 6h31m-7 9h43m-108-8h14m-8 21h59"/>
-    </g>
+  </g>
     <g fill="#0b1c36">
       <path d="M398 160L603 157 740 192 494 205 398 210ZM877 240L1080 159V240Z"/>
-      <path d="M604 152l-1.54 4.95h0.66l-1.43 3.74h0.88l-1.65 3.52h6.16l-1.65 -3.52h0.88l-1.43 -3.74h0.66Z M611 141l-3.36 10.8h1.44l-3.12 8.16h1.92l-3.6 7.68h13.44l-3.6 -7.68h1.92l-3.12 -8.16h1.44Z M618 154l-1.82 5.85h0.78l-1.69 4.42h1.04l-1.95 4.16h7.28l-1.95 -4.16h1.04l-1.69 -4.42h0.78Z M625 142l-3.64 11.7h1.56l-3.38 8.84h2.08l-3.9 8.32h14.56l-3.9 -8.32h2.08l-3.38 -8.84h1.56Z M632 155l-2.1 6.75h0.9l-1.95 5.1h1.2l-2.25 4.8h8.4l-2.25 -4.8h1.2l-1.95 -5.1h0.9Z M639 144l-3.92 12.6h1.68l-3.64 9.52h2.24l-4.2 8.96h15.68l-4.2 -8.96h2.24l-3.64 -9.52h1.68Z M646 157l-2.38 7.65h1.02l-2.21 5.78h1.36l-2.55 5.44h9.52l-2.55 -5.44h1.36l-2.21 -5.78h1.02Z M653 145l-4.2 13.5h1.8l-3.9 10.2h2.4l-4.5 9.6h16.8l-4.5 -9.6h2.4l-3.9 -10.2h1.8Z M660 158l-2.66 8.55h1.14l-2.47 6.46h1.52l-2.85 6.08h10.64l-2.85 -6.08h1.52l-2.47 -6.46h1.14Z M667 147l-4.48 14.4h1.92l-4.16 10.88h2.56l-4.8 10.24h17.92l-4.8 -10.24h2.56l-4.16 -10.88h1.92Z M674 160l-2.94 9.45h1.26l-2.73 7.14h1.68l-3.15 6.72h11.76l-3.15 -6.72h1.68l-2.73 -7.14h1.26Z M681 148l-4.76 15.3h2.04l-4.42 11.56h2.72l-5.1 10.88h19.04l-5.1 -10.88h2.72l-4.42 -11.56h2.04Z M688 161l-3.22 10.35h1.38l-2.99 7.82h1.84l-3.45 7.36h12.88l-3.45 -7.36h1.84l-2.99 -7.82h1.38Z M695 174l-1.68 5.4h0.72l-1.56 4.08h0.96l-1.8 3.84h6.72l-1.8 -3.84h0.96l-1.56 -4.08h0.72Z M702 163l-3.5 11.25h1.5l-3.25 8.5h2l-3.75 8h14l-3.75 -8h2l-3.25 -8.5h1.5Z"/>
-      <path d="M911 223l-1.54 4.95h0.66l-1.43 3.74h0.88l-1.65 3.52h6.16l-1.65 -3.52h0.88l-1.43 -3.74h0.66Z M919 207l-3.36 10.8h1.44l-3.12 8.16h1.92l-3.6 7.68h13.44l-3.6 -7.68h1.92l-3.12 -8.16h1.44Z M927 215l-1.82 5.85h0.78l-1.69 4.42h1.04l-1.95 4.16h7.28l-1.95 -4.16h1.04l-1.69 -4.42h0.78Z M935 199l-3.64 11.7h1.56l-3.38 8.84h2.08l-3.9 8.32h14.56l-3.9 -8.32h2.08l-3.38 -8.84h1.56Z M943 207l-2.1 6.75h0.9l-1.95 5.1h1.2l-2.25 4.8h8.4l-2.25 -4.8h1.2l-1.95 -5.1h0.9Z M951 190l-3.92 12.6h1.68l-3.64 9.52h2.24l-4.2 8.96h15.68l-4.2 -8.96h2.24l-3.64 -9.52h1.68Z M959 198l-2.38 7.65h1.02l-2.21 5.78h1.36l-2.55 5.44h9.52l-2.55 -5.44h1.36l-2.21 -5.78h1.02Z M967 182l-4.2 13.5h1.8l-3.9 10.2h2.4l-4.5 9.6h16.8l-4.5 -9.6h2.4l-3.9 -10.2h1.8Z M975 190l-2.66 8.55h1.14l-2.47 6.46h1.52l-2.85 6.08h10.64l-2.85 -6.08h1.52l-2.47 -6.46h1.14Z M983 174l-4.48 14.4h1.92l-4.16 10.88h2.56l-4.8 10.24h17.92l-4.8 -10.24h2.56l-4.16 -10.88h1.92Z M991 181l-2.94 9.45h1.26l-2.73 7.14h1.68l-3.15 6.72h11.76l-3.15 -6.72h1.68l-2.73 -7.14h1.26Z M999 165l-4.76 15.3h2.04l-4.42 11.56h2.72l-5.1 10.88h19.04l-5.1 -10.88h2.72l-4.42 -11.56h2.04Z M1007 155l-5.74 18.45h2.46l-5.33 13.94h3.28l-6.15 13.12h22.96l-6.15 -13.12h3.28l-5.33 -13.94h2.46Z M1015 171l-3.08 9.9h1.32l-2.86 7.48h1.76l-3.3 7.04h12.32l-3.3 -7.04h1.76l-2.86 -7.48h1.32Z M1023 145l-6.3 20.25h2.7l-5.85 15.3h3.6l-6.75 14.4h25.2l-6.75 -14.4h3.6l-5.85 -15.3h2.7Z M1031 161l-3.5 11.25h1.5l-3.25 8.5h2l-3.75 8h14l-3.75 -8h2l-3.25 -8.5h1.5Z M1039 134l-6.86 22.05h2.94l-6.37 16.66h3.92l-7.35 15.68h27.44l-7.35 -15.68h3.92l-6.37 -16.66h2.94Z M1047 151l-4.06 13.05h1.74l-3.77 9.86h2.32l-4.35 9.28h16.24l-4.35 -9.28h2.32l-3.77 -9.86h1.74Z M1055 125l-7.28 23.4h3.12l-6.76 17.68h4.16l-7.8 16.64h29.12l-7.8 -16.64h4.16l-6.76 -17.68h3.12Z M1063 142l-4.48 14.4h1.92l-4.16 10.88h2.56l-4.8 10.24h17.92l-4.8 -10.24h2.56l-4.16 -10.88h1.92Z M1071 114l-7.84 25.2h3.36l-7.28 19.04h4.48l-8.4 17.92h31.36l-8.4 -17.92h4.48l-7.28 -19.04h3.36Z M1079 131l-5.04 16.2h2.16l-4.68 12.24h2.88l-5.4 11.52h20.16l-5.4 -11.52h2.88l-4.68 -12.24h2.16Z M1087 105l-8.26 26.55h3.54l-7.67 20.06h4.72l-8.85 18.88h33.04l-8.85 -18.88h4.72l-7.67 -20.06h3.54Z"/>
+      <use href="#fir" transform="translate(604 161) scale(0.325)"/>
+      <use href="#fir" transform="translate(611 163) scale(0.65)"/>
+      <use href="#fir" transform="translate(618 165) scale(0.35)"/>
+      <use href="#fir" transform="translate(625 166) scale(0.675)"/>
+      <use href="#fir" transform="translate(632 168) scale(0.375)"/>
+      <use href="#fir" transform="translate(639 170) scale(0.7)"/>
+      <use href="#fir" transform="translate(646 172) scale(0.4)"/>
+      <use href="#fir" transform="translate(653 173) scale(0.725)"/>
+      <use href="#fir" transform="translate(660 175) scale(0.425)"/>
+      <use href="#fir" transform="translate(667 177) scale(0.75)"/>
+      <use href="#fir" transform="translate(674 179) scale(0.45)"/>
+      <use href="#fir" transform="translate(681 180) scale(0.775)"/>
+      <use href="#fir" transform="translate(688 182) scale(0.475)"/>
+      <use href="#fir" transform="translate(695 184) scale(0.8)"/>
+      <use href="#fir" transform="translate(702 186) scale(0.5)"/>
+      <use href="#fir" transform="translate(911 229) scale(0.45)"/>
+      <use href="#fir" transform="translate(919 226) scale(0.9)"/>
+      <use href="#fir" transform="translate(927 223) scale(0.5)"/>
+      <use href="#fir" transform="translate(935 220) scale(0.95)"/>
+      <use href="#fir" transform="translate(943 217) scale(0.525)"/>
+      <use href="#fir" transform="translate(951 213) scale(0.975)"/>
+      <use href="#fir" transform="translate(959 210) scale(0.55)"/>
+      <use href="#fir" transform="translate(967 207) scale(1.025)"/>
+      <use href="#fir" transform="translate(975 204) scale(0.6)"/>
+      <use href="#fir" transform="translate(983 201) scale(1.05)"/>
+      <use href="#fir" transform="translate(991 197) scale(0.625)"/>
+      <use href="#fir" transform="translate(999 194) scale(1.075)"/>
+      <use href="#fir" transform="translate(1007 191) scale(0.675)"/>
+      <use href="#fir" transform="translate(1015 188) scale(1.125)"/>
+      <use href="#fir" transform="translate(1023 185) scale(0.7)"/>
+      <use href="#fir" transform="translate(1031 181) scale(1.15)"/>
+      <use href="#fir" transform="translate(1039 178) scale(0.725)"/>
+      <use href="#fir" transform="translate(1047 175) scale(1.2)"/>
+      <use href="#fir" transform="translate(1055 172) scale(0.775)"/>
+      <use href="#fir" transform="translate(1063 169) scale(1.225)"/>
+      <use href="#fir" transform="translate(1071 165) scale(0.8)"/>
+      <use href="#fir" transform="translate(1079 162) scale(1.25)"/>
     </g>
-    <path fill="url(#veil)" d="M0 0H1080V240H0Z"/>
-    <g font-family="Segoe UI, Arial, sans-serif">
-      <text x="49" y="115" fill="#f3f8ff" font-size="61" font-weight="700" letter-spacing="-2">Денис Лопухов</text>
-      <text x="52" y="167" fill="#acd6f5" font-size="31" letter-spacing="1">@Gupkagrop</text>
-    </g>
+    <g stroke="white" opacity=".83" stroke-linecap="round" stroke-width="3">
+    <g class="fall"><path id="snow" d="M530 0h.1M661 67h.1M792 134h.1M923 201h.1M1054 28h.1M615 95h.1M746 162h.1M877 229h.1M1008 56h.1M569 123h.1M700 190h.1M831 17h.1M962 84h.1M1093 151h.1M654 218h.1M785 45h.1M916 112h.1M1047 179h.1M608 6h.1M739 73h.1M870 140h.1M1001 207h.1M562 34h.1M693 101h.1M824 168h.1M955 235h.1M1086 62h.1M647 129h.1M778 196h.1M909 23h.1M1040 90h.1M601 157h.1M732 224h.1M863 51h.1M994 118h.1M555 185h.1M686 12h.1M817 79h.1M948 146h.1M1079 213h.1M640 40h.1M771 107h.1M902 174h.1M1033 1h.1M594 68h.1M725 135h.1M856 202h.1M987 29h.1M548 96h.1M679 163h.1M810 230h.1M941 57h.1M1072 124h.1M633 191h.1M764 18h.1M895 85h.1M1026 152h.1M587 219h.1M718 46h.1M849 113h.1M980 180h.1M541 7h.1M672 74h.1M803 141h.1M934 208h.1M1065 35h.1M626 102h.1M757 169h.1"/><use href="#snow" y="-240"/></g>
+  </g>
+    <rect width="1080" height="240" fill="url(#veil)"/>
+    <text x="49" y="115" fill="#f3f8ff" font-size="61" font-weight="700" letter-spacing="-2">Денис Лопухов</text>
+    <text x="52" y="167" fill="#80e4ef" font-size="31" letter-spacing="1">@Gupkagrop</text>
   </g>
 </svg>

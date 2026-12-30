@@ -20,4 +20,12 @@
   <img src="./assets/activity-dawn.svg" width="100%" alt="Активность за последние 84 завершённых дня — вклады, активные дни и самая длинная серия">
 </picture>
 
-**Для связи** · [denislopuhov3@gmail.com](mailto:denislopuhov3@gmail.com)
+<a href="mailto:denislopuhov3@gmail.com">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/lake-night-still.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/lake-dawn-still.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/lake-night.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/lake-dawn.svg">
+    <img src="./assets/lake-dawn.svg" width="100%" alt="Написать на denislopuhov3@gmail.com">
+  </picture>
+</a>

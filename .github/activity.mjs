@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process'
 import { writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
+import { landscape, palette, seasonAt } from './landscape.mjs'
 
 const day = 86400000
 const iso = time => new Date(time).toISOString().slice(0, 10)
@@ -23,9 +24,23 @@ export function summarize(days, now) {
   return { start, end, weeks, active, longest, total: weeks.reduce((a, b) => a + b) }
 }
 
-function chart({ weeks, start }, ink, line, surface) {
+function mountains(points, path, p) {
+  const facets = points.slice(1).map(([x,y], i) => {
+    const [left, top] = points[i]
+    const rising = y < top
+    const base = rising ? x - 17 : left + 14
+    const shade = rising ? p.ice : p.shore
+    return `<path fill="${shade}" opacity=".28" d="M${left} ${top}L${x} ${y} ${base} 207Z"/>`
+  })
+  return `<path d="${path} V207 H445Z" fill="url(#area)"/>
+    ${facets.join('\n    ')}
+    <path d="M445 207L524 201 570 206 629 202 692 207 788 199 850 204 917 197 997 204 1028 200V209H445Z" fill="${p.shore}" opacity=".36"/>`
+}
+
+function chart({ weeks, start }, ink, p, surface) {
+  const { line } = p
   const max = Math.max(1, ...weeks)
-  const points = weeks.map((n, i) => [445 + i * 53, Math.round(200 - n / max * 111)])
+  const points = weeks.map((n, i) => [445 + i * 53, Math.round(194 - n / max * 101)])
   const path = 'M' + points.join(' L')
   const peak = weeks.indexOf(max)
   const labels = points.map(([x, y], i) => {
@@ -37,15 +52,16 @@ function chart({ weeks, start }, ink, line, surface) {
   return `<g stroke="${ink}" stroke-opacity=".18" stroke-dasharray="4 6">
     <path d="M445 90H1028M445 145H1028M445 200H1028"/>
   </g>
-  <path d="${path} V207 H445Z" fill="url(#area)"/>
+  ${mountains(points, path, p)}
   <path d="${path}" fill="none" stroke="${line}" stroke-width="3.5" stroke-linejoin="round"/>
   <g text-anchor="middle" font-size="16" fill="${ink}">${labels.join('\n    ')}</g>`
 }
 
-function render(data, night) {
-  const [surface, sky, text, ink, line] = night
-    ? ['#09142a', '#172f53', '#f3f8ff', '#b5cee8', '#85d7ff']
-    : ['#f4f9ff', '#dceefa', '#102b45', '#345775', '#126694']
+export function render(data, p) {
+  const { dark: night, ink: text, line } = p
+  const [surface, sky, ink] = night
+    ? ['#09142a', '#172f53', '#b5cee8']
+    : ['#f4f9ff', '#dceefa', '#345775']
   const { start, end, total, active, longest } = data
   const date = t => new Date(t).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', timeZone: 'UTC' })
   const period = date(start) + ' — ' + date(end) + ' ' + iso(end).slice(0, 4)
@@ -54,7 +70,7 @@ function render(data, night) {
   <desc>Всего вкладов: ${total}. Активных дней: ${active}. Лучшая серия в днях: ${longest}. По неделям: ${data.weeks.join(', ')}.</desc>
   <defs>
     <linearGradient id="sky" x2="1" y2=".6"><stop stop-color="${surface}"/><stop offset="1" stop-color="${sky}"/></linearGradient>
-    <linearGradient id="area" x2="0" y2="1"><stop stop-color="${line}" stop-opacity=".5"/><stop offset="1" stop-color="${line}" stop-opacity=".03"/></linearGradient>
+    <linearGradient id="area" x2="0" y2="1"><stop stop-color="${p.ice}"/><stop offset=".32" stop-color="${p.ridge}"/><stop offset="1" stop-color="${p.hill}"/></linearGradient>
   </defs>
   <rect width="1080" height="264" rx="16" fill="url(#sky)"/>
   <g font-family="Segoe UI, Arial, sans-serif" fill="${text}">
@@ -63,9 +79,9 @@ function render(data, night) {
     <text x="45" y="155" font-size="21" fill="${ink}">Всего вкладов</text>
     <g transform="translate(246 68)">
       <circle cx="66" cy="27" r="18" fill="${night ? '#e5f5ff' : '#ffc386'}"/>
-      <path d="M0 65L37 29 60 51 84 33 111 65Z" fill="${night ? '#48618e' : '#789bb6'}"/>
+      <path d="M0 65L37 29 60 51 84 33 111 65Z" fill="${p.ridge}"/>
       <path d="M20 46L37 29 52 43 38 37 34 43 33 38Z" fill="#effaff"/>
-      <path d="M0 65L23 52 49 61 74 47 111 65Z" fill="${ink}"/>
+      <path d="M0 65L23 52 49 61 74 47 111 65Z" fill="${p.hill}"/>
       <path d="M24 71H89M41 76H67" stroke="${line}" stroke-width="2" stroke-linecap="round"/>
       <path fill="${line}" d="M13 11l1.5 6 6 1.5-6 1.5-1.5 6-1.5-6-6-1.5 6-1.5Z"/>
     </g>
@@ -77,9 +93,9 @@ function render(data, night) {
     <path stroke="${ink}" opacity=".28" d="M399 33V232"/>
     <text x="445" y="48" font-size="22" font-weight="600">По неделям</text>
     <text x="1030" y="48" text-anchor="end" font-size="20" fill="${ink}">${period}</text>
-    ${chart(data, ink, line, surface)}
+    ${chart(data, ink, p, surface)}
   </g>
-</svg>\n`
+</svg>\n`.replace(/^ +\n/gm, '')
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -88,8 +104,14 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
     encoding: 'utf8', timeout: 30000, stdio: ['ignore', 'pipe', 'inherit']
   })
   const { weeks } = JSON.parse(response).data.user.contributionsCollection.contributionCalendar
-  const data = summarize(weeks.flatMap(w => w.contributionDays), new Date())
+  const now = new Date()
+  const data = summarize(weeks.flatMap(w => w.contributionDays), now)
   for (const theme of ['night', 'dawn']) {
-    writeFileSync(`assets/activity-${theme}.svg`, render(data, theme === 'night'))
+    const p = palette(seasonAt(now), theme === 'night')
+    writeFileSync(`assets/activity-${theme}.svg`, render(data, p))
+    for (const suffix of ['', '-still']) {
+      writeFileSync(`assets/${theme}${suffix}.svg`, landscape(p, false, Boolean(suffix)))
+      writeFileSync(`assets/lake-${theme}${suffix}.svg`, landscape(p, true, Boolean(suffix)))
+    }
   }
 }

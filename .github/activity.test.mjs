@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { summarize } from './activity.mjs'
+import { render, summarize } from './activity.mjs'
+import { landscape, palette, seasonAt } from './landscape.mjs'
 
 const monday = new Date('2026-01-05T00:00:00Z')
 const days = Array.from({ length: 85 }, (_, i) => ({
@@ -34,4 +35,39 @@ test('Серия продолжается через границу недели
 
 test('Неполный календарь не заменяет график нулями', () => {
   assert.throws(() => summarize(days.slice(1), monday), /Нет корректных данных/)
+})
+
+test('Сезон меняется по календарю Екатеринбурга', () => {
+  const seasons = ['winter', 'spring', 'summer', 'autumn', 'winter']
+  for (const [i, month] of ['03', '06', '09', '12'].entries()) {
+    const midnight = Date.parse(`2028-${month}-01T00:00:00+05:00`)
+    assert.equal(seasonAt(new Date(midnight - 1)), seasons[i])
+    assert.equal(seasonAt(new Date(midnight)), seasons[i + 1])
+  }
+})
+
+test('Для каждого сезона доступны обе темы и статичные версии', () => {
+  for (const dark of [true, false]) {
+    const banners = new Set()
+    for (const season of ['winter', 'spring', 'summer', 'autumn']) {
+      const p = palette(season, dark)
+      banners.add(landscape(p, false, false))
+      for (const footer of [true, false]) {
+        assert.match(landscape(p, footer, false), /prefers-reduced-motion/)
+        assert.doesNotMatch(landscape(p, footer, true), /animation|@keyframes/)
+      }
+    }
+    assert.equal(banners.size, 4)
+  }
+})
+
+test('Высоты 12 точек пропорциональны вкладам, включая пустой период', () => {
+  const empty = summarize(days, monday)
+  const p = palette('winter', true)
+  for (const weeks of [empty.weeks, Array.from({ length: 12 }, (_, i) => i * 2)]) {
+    const svg = render({ ...empty, weeks }, p)
+    const values = [...svg.matchAll(/<circle cx="(\d+)" cy="(\d+)"/g)]
+      .filter(m => Number(m[1]) >= 445).map(m => Number(m[2]))
+    assert.deepEqual(values, weeks.map(n => Math.round(194 - n / Math.max(1, ...weeks) * 101)))
+  }
 })
