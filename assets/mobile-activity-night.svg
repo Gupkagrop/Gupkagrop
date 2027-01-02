@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="680" height="422" viewBox="0 0 680 422">
-  <title>Активность за 12 недель · 9 окт. — 31 дек. 2026</title>
-  <desc>Всего вкладов: 1056. Активных дней: 77. Лучшая серия в днях: 50. По неделям: 9, 9, 8, 6, 54, 12, 12, 182, 395, 234, 68, 67.</desc>
+  <title>Активность за 12 недель · 10 окт. — 1 янв. 2027</title>
+  <desc>Всего вкладов: 1056. Активных дней: 77. Лучшая серия в днях: 50. По неделям: 10, 10, 6, 7, 54, 12, 12, 208, 379, 238, 53, 67.</desc>
   <defs>
     <linearGradient id="sky" x2="1" y2=".6"><stop stop-color="#09142a"/><stop offset="1" stop-color="#172f53"/></linearGradient>
     <linearGradient id="area" x2="0" y2="1"><stop stop-color="#b7dafa"/><stop offset=".32" stop-color="#294978"/><stop offset="1" stop-color="#15355b"/></linearGradient>
@@ -8,7 +8,7 @@
   <rect width="680" height="422" rx="16" fill="url(#sky)"/>
   <g font-family="Segoe UI, Arial, sans-serif" fill="#f3f8ff">
     <text x="32" y="47" font-size="29" font-weight="600">Активность</text>
-    <text x="648" y="46" text-anchor="end" font-size="24" fill="#b5cee8">9 окт. — 31 дек. 2026</text>
+    <text x="648" y="46" text-anchor="end" font-size="24" fill="#b5cee8">10 окт. — 1 янв. 2027</text>
     <g text-anchor="middle" font-size="42" font-weight="700">
       <text x="110" y="111">1 056</text><text x="340" y="111">77 / 84</text><text x="570" y="111">50</text>
     </g>
@@ -18,37 +18,37 @@
     <g transform="translate(-397 148)"><g stroke="#b5cee8" stroke-opacity=".18" stroke-dasharray="4 6">
     <path d="M445 90H1028M445 145H1028M445 200H1028"/>
   </g>
-  <path d="M445,192 L498,192 L551,192 L604,192 L657,180 L710,191 L763,191 L816,147 L869,93 L922,134 L975,177 L1028,177 V207 H445Z" fill="url(#area)"/>
-    <path fill="#0b1c36" opacity=".28" d="M445 192L498 192 459 207Z"/>
-    <path fill="#0b1c36" opacity=".28" d="M498 192L551 192 512 207Z"/>
+  <path d="M445,191 L498,191 L551,192 L604,192 L657,180 L710,191 L763,191 L816,139 L869,93 L922,131 L975,180 L1028,176 V207 H445Z" fill="url(#area)"/>
+    <path fill="#0b1c36" opacity=".28" d="M445 191L498 191 459 207Z"/>
+    <path fill="#0b1c36" opacity=".28" d="M498 191L551 192 512 207Z"/>
     <path fill="#0b1c36" opacity=".28" d="M551 192L604 192 565 207Z"/>
     <path fill="#b7dafa" opacity=".28" d="M604 192L657 180 640 207Z"/>
     <path fill="#0b1c36" opacity=".28" d="M657 180L710 191 671 207Z"/>
     <path fill="#0b1c36" opacity=".28" d="M710 191L763 191 724 207Z"/>
-    <path fill="#b7dafa" opacity=".28" d="M763 191L816 147 799 207Z"/>
-    <path fill="#b7dafa" opacity=".28" d="M816 147L869 93 852 207Z"/>
-    <path fill="#0b1c36" opacity=".28" d="M869 93L922 134 883 207Z"/>
-    <path fill="#0b1c36" opacity=".28" d="M922 134L975 177 936 207Z"/>
-    <path fill="#0b1c36" opacity=".28" d="M975 177L1028 177 989 207Z"/>
+    <path fill="#b7dafa" opacity=".28" d="M763 191L816 139 799 207Z"/>
+    <path fill="#b7dafa" opacity=".28" d="M816 139L869 93 852 207Z"/>
+    <path fill="#0b1c36" opacity=".28" d="M869 93L922 131 883 207Z"/>
+    <path fill="#0b1c36" opacity=".28" d="M922 131L975 180 936 207Z"/>
+    <path fill="#b7dafa" opacity=".28" d="M975 180L1028 176 1011 207Z"/>
     <path d="M445 207L524 201 570 206 629 202 692 207 788 199 850 204 917 197 997 204 1028 200V209H445Z" fill="#0b1c36" opacity=".36"/>
-  <path d="M445,192 L498,192 L551,192 L604,192 L657,180 L710,191 L763,191 L816,147 L869,93 L922,134 L975,177 L1028,177" fill="none" stroke="#80e4ef" stroke-width="3.5" stroke-linejoin="round"/>
-  <g text-anchor="middle" font-size="24" fill="#b5cee8"><circle cx="445" cy="192" r="4" fill="#09142a" stroke="#80e4ef" stroke-width="3"/>
-    <circle cx="498" cy="192" r="4" fill="#09142a" stroke="#80e4ef" stroke-width="3"/>
+  <path d="M445,191 L498,191 L551,192 L604,192 L657,180 L710,191 L763,191 L816,139 L869,93 L922,131 L975,180 L1028,176" fill="none" stroke="#80e4ef" stroke-width="3.5" stroke-linejoin="round"/>
+  <g text-anchor="middle" font-size="24" fill="#b5cee8"><circle cx="445" cy="191" r="4" fill="#09142a" stroke="#80e4ef" stroke-width="3"/>
+    <circle cx="498" cy="191" r="4" fill="#09142a" stroke="#80e4ef" stroke-width="3"/>
     <circle cx="551" cy="192" r="4" fill="#09142a" stroke="#80e4ef" stroke-width="3"/>
-      <text x="551" y="244">29.10</text>
+      <text x="551" y="244">30.10</text>
     <circle cx="604" cy="192" r="4" fill="#09142a" stroke="#80e4ef" stroke-width="3"/>
     <circle cx="657" cy="180" r="4" fill="#09142a" stroke="#80e4ef" stroke-width="3"/>
     <circle cx="710" cy="191" r="4" fill="#09142a" stroke="#80e4ef" stroke-width="3"/>
-      <text x="710" y="244">19.11</text>
+      <text x="710" y="244">20.11</text>
     <circle cx="763" cy="191" r="4" fill="#09142a" stroke="#80e4ef" stroke-width="3"/>
-    <circle cx="816" cy="147" r="4" fill="#09142a" stroke="#80e4ef" stroke-width="3"/>
+    <circle cx="816" cy="139" r="4" fill="#09142a" stroke="#80e4ef" stroke-width="3"/>
     <circle cx="869" cy="93" r="6" fill="#09142a" stroke="#80e4ef" stroke-width="3"/>
-      <text x="869" y="244">10.12</text>
-      <text x="869" y="77" font-weight="700" fill="#80e4ef">395</text>
-    <circle cx="922" cy="134" r="4" fill="#09142a" stroke="#80e4ef" stroke-width="3"/>
-    <circle cx="975" cy="177" r="4" fill="#09142a" stroke="#80e4ef" stroke-width="3"/>
-    <circle cx="1028" cy="177" r="4" fill="#09142a" stroke="#80e4ef" stroke-width="3"/>
-      <text x="1028" y="244">31.12</text>
+      <text x="869" y="244">11.12</text>
+      <text x="869" y="77" font-weight="700" fill="#80e4ef">379</text>
+    <circle cx="922" cy="131" r="4" fill="#09142a" stroke="#80e4ef" stroke-width="3"/>
+    <circle cx="975" cy="180" r="4" fill="#09142a" stroke="#80e4ef" stroke-width="3"/>
+    <circle cx="1028" cy="176" r="4" fill="#09142a" stroke="#80e4ef" stroke-width="3"/>
+      <text x="1028" y="244">01.01</text>
       </g></g>
   </g>
 </svg>
